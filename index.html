@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen File Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-cloud-bolt"></i>
+                <span>CloudBox</span>
+            </div>
+
+            <nav class="menu">
+                <div class="menu-item active" onclick="loadLocation('home')">
+                    <i class="fa-solid fa-house"></i> Home
+                </div>
+                <div class="menu-item" onclick="loadLocation('recent')">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Recent
+                </div>
+                <div class="menu-item" onclick="loadLocation('shared')">
+                    <i class="fa-solid fa-user-group"></i> Shared
+                    <span class="badge">2</span>
+                </div>
+                <div class="menu-label">Device</div>
+                <div class="menu-item" onclick="showTransferModal()">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Transfer to Mobile
+                </div>
+                <div class="menu-item">
+                    <i class="fa-solid fa-hard-drive"></i> Local Disk (C:)
+                </div>
+            </nav>
+
+           <div class="storage-info">
+    <p>Storage</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: 25%"></div>
+    </div>
+    <small>100GB / 1TB Used</small>
+</div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="navigation-controls">
+                    <button id="btn-back" class="nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="breadcrumbs" id="breadcrumbs">Home</div>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search files, folders...">
+                </div>
+
+                <div class="user-profile">
+                    <button class="action-btn" onclick="createNewFolder()"><i class="fa-solid fa-folder-plus"></i> New Folder</button>
+                    <button class="action-btn upload-btn" onclick="triggerUpload()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button>
+                </div>
+            </header>
+
+            <div class="file-area">
+                <h3 id="current-folder-title">Quick Access</h3>
+                <div class="file-grid" id="fileGrid">
+                    </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="transferModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2><i class="fa-solid fa-wifi"></i> Fast File Transfer</h2>
+            <p>Scan this QR Code with your phone to transfer files instantly.</p>
+            <div class="qr-placeholder">
+                <i class="fa-solid fa-qrcode fa-5x"></i>
+            </div>
+            <p class="status-text">Waiting for connection...</p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Action Successful!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
